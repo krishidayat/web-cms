@@ -2,6 +2,16 @@
 
 namespace App\Models;
 
+use App\Modules\Radio\Models\AudioTrack;
+use App\Modules\Radio\Models\DJ;
+use App\Modules\Radio\Models\Episode;
+use App\Modules\Radio\Models\LiveStream;
+use App\Modules\Radio\Models\Playlist;
+use App\Modules\Radio\Models\PlaylistItem;
+use App\Modules\Radio\Models\PlayoutLog;
+use App\Modules\Radio\Models\RelayLog;
+use App\Modules\Radio\Models\RelaySource;
+use App\Modules\Radio\Models\Schedule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 

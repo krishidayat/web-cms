@@ -2,28 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-
-class DJ extends Model
+class DJ extends \App\Modules\Radio\Models\DJ
 {
-    protected $fillable = [
-        'station_id', 'name', 'slug', 'avatar', 'bio', 'email', 'is_active',
-    ];
-
-    public function station(): BelongsTo
-    {
-        return $this->belongsTo(Station::class);
-    }
-
-    public function schedules(): HasMany
-    {
-        return $this->hasMany(Schedule::class);
-    }
-
-    public function episodes(): HasMany
-    {
-        return $this->hasMany(Episode::class);
-    }
 }

@@ -28,5 +28,16 @@ class StationSeeder extends Seeder
             'stream_port' => 8000,
             'is_active' => true,
         ]);
+
+        Station::create([
+            'name' => 'Radio KBRBaik (Workshop Media)',
+            'slug' => 'radio-workshop',
+            'domain' => 'radio.kbrbaik.live',
+            'description' => 'Radio KBRBaik - Workshop Media dan Studio Management',
+            'stream_mount' => '/stream',
+            'stream_port' => 8000,
+            'stream_mode' => 'icecast',
+            'is_active' => true,
+        ]);
     }
 }

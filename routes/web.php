@@ -86,7 +86,7 @@ Route::post('/musik/upload', function (\Illuminate\Http\Request $req) {
 
     $path = $req->file('audio_file')->store('audio', 'public');
 
-    \App\Models\PlaylistItem::create([
+    \App\Modules\Radio\Models\PlaylistItem::create([
         'station_id' => $station?->id,
         'title' => $data['title'],
         'artist' => $data['artist'] ?? '',
@@ -191,7 +191,7 @@ Route::post('/galeri/unsplash', [App\Http\Controllers\GalleryItemController::cla
 Route::put('/galeri/{item}', [App\Http\Controllers\GalleryItemController::class, 'update'])->middleware('auth')->name('galeri.update');
 Route::delete('/galeri/{item}', [App\Http\Controllers\GalleryItemController::class, 'destroy'])->middleware('auth')->name('galeri.destroy');
 
-Route::get('/musik/{item}/play', function (\App\Models\PlaylistItem $item) {
+Route::get('/musik/{item}/play', function (\App\Modules\Radio\Models\PlaylistItem $item) {
     $station = request('station');
     if ($item->station_id !== $station?->id) abort(404);
     return response()->json($item);
@@ -385,87 +385,3 @@ Route::post('/kredensi/undangan/{token}/proses', function ($token) {
     return redirect()->route('kredensi')->with('success', 'Selamat! Anda telah bergabung.');
 })->name('kredensi.undangan.proses');
 
-
-
-
-
-
-
-
-
-
-
-// ═══════════════════════════════════════════════════
-
-// ═══════════════════════════════════════════════════
-// STUDIO MANAGER — studio.kbrbaik.live
-// Manajemen: audio, playlist, jadwal, relay, live
-// ═══════════════════════════════════════════════════
-Route::middleware(['auth'])->prefix('manage')->name('studio.')->group(function () {
-     $ctrl = \App\Http\Controllers\StudioController::class;
-
-    // Dashboard
-    Route::get('/', [$ctrl, 'dashboard'])->name('dashboard');
-
-    // Audio Library
-    Route::get('/tracks', [$ctrl, 'tracks'])->name('tracks');
-    Route::get('/tracks/json', [$ctrl, 'tracksJson'])->name('tracks.json');
-    Route::post('/tracks/upload', [$ctrl, 'tracksUpload'])->name('tracks.upload');
-    Route::post('/tracks/bulk-upload', [$ctrl, 'tracksBulkUpload'])->name('tracks.bulk-upload');
-    Route::put('/tracks/{track}', [$ctrl, 'tracksUpdate'])->name('tracks.update');
-    Route::delete('/tracks/{track}', [$ctrl, 'tracksDelete'])->name('tracks.delete');
-
-    // Playlists
-    Route::get('/playlists', [$ctrl, 'playlists'])->name('playlists');
-    Route::get('/playlists/{playlist}', [$ctrl, 'playlistShow'])->name('playlist.show');
-    Route::get('/playlists/{playlist}/items', [$ctrl, 'playlistItems'])->name('playlist.items');
-    Route::post('/playlists/{playlist}/items', [$ctrl, 'playlistAddItem'])->name('playlist.items.add');
-    Route::delete('/playlist-items/{item}', [$ctrl, 'playlistRemoveItem'])->name('playlist.items.remove');
-    Route::post('/playlists/{playlist}/reorder', [$ctrl, 'playlistReorder'])->name('playlist.reorder');
-
-    // Schedules
-    Route::get('/schedules', [$ctrl, 'schedules'])->name('schedules');
-    Route::get('/schedules/json', [$ctrl, 'schedulesJson'])->name('schedules.json');
-    Route::post('/schedules', [$ctrl, 'schedulesStore'])->name('schedules.store');
-    Route::put('/schedules/{schedule}', [$ctrl, 'schedulesUpdate'])->name('schedules.update');
-    Route::delete('/schedules/{schedule}', [$ctrl, 'schedulesDelete'])->name('schedules.delete');
-
-    // Relay Network
-    Route::get('/relay', [$ctrl, 'relayConfig'])->name('relay');
-    Route::post('/relay/toggle', [$ctrl, 'relayToggle'])->name('relay.toggle');
-    Route::get('/relay/logs', [$ctrl, 'relayLogs'])->name('relay.logs');
-
-    // Live Stream
-    Route::get('/live/status', [$ctrl, 'liveStatus'])->name('live.status');
-    Route::post('/live/start', [$ctrl, 'liveStart'])->name('live.start');
-    Route::post('/live/end', [$ctrl, 'liveEnd'])->name('live.end');
-
-    // Now Playing
-    Route::get('/now-playing', [$ctrl, 'nowPlaying'])->name('nowplaying');
-    Route::get('/rundown', [$ctrl, 'rundown'])->name('rundown');
-
-    // API
-    Route::get('/stations', [$ctrl, 'stations'])->name('stations');
-    Route::get('/genres', [$ctrl, 'genres'])->name('genres');
-    Route::post('/switch-station', [$ctrl, 'switchStation'])->name('switch-station');
-});
-
-// Login khusus Studio
-Route::get('/manage/login', function () {
-    return view('studio.login');
-})->name('studio.login');
-
-Route::post('/manage/login', function (Illuminate\Http\Request $req) {
-    if (!auth()->attempt($req->only('email', 'password'), $req->boolean('remember'))) {
-        return back()->withErrors(['email' => 'Email atau password salah.']);
-    }
-    $req->session()->regenerate();
-    return redirect()->intended('/manage');
-})->name('studio.login.post');
-
-// Logout
-Route::post('/logout', function (Illuminate\Http\Request $req) {
-    auth()->logout();
-    $req->session()->regenerate();
-    return redirect()->route('home');
-})->name('logout');
