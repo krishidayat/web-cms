@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\Station;
+use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -33,6 +35,17 @@ class UserForm
                     ])
                     ->default('user')
                     ->required(),
+                Checkbox::make('is_radio_manager')
+                    ->label('Radio Manager')
+                    ->helperText('Izinkan user ini mengelola stasiun radio')
+                    ->live(),
+                Select::make('manageableStations')
+                    ->label('Stasiun yang Dikelola')
+                    ->multiple()
+                    ->relationship('manageableStations', 'name')
+                    ->options(fn () => Station::where('is_active', true)->pluck('name', 'id'))
+                    ->visible(fn ($get) => $get('is_radio_manager'))
+                    ->required(fn ($get) => $get('is_radio_manager')),
             ]);
     }
 }

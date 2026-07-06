@@ -16,16 +16,19 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <div class="hidden md:flex space-x-6 text-sm">
-                
                 <a href="{{ route('home') }}" class="hover:text-sky-200 transition">Beranda</a>
-                <a href="{{ route('studio') }}" class="hover:text-sky-200 transition">Studio</a>
+                <a href="{{ route('galeri') }}" class="hover:text-sky-200 transition">Galeri</a>
+                <a href="{{ route('agenda') }}" class="hover:text-sky-200 transition">Agenda</a>
                 <a href="{{ route('komunitas') }}" class="hover:text-sky-200 transition">Komunitas</a>
+                <a href="{{ route('services') }}" class="hover:text-sky-200 transition">Layanan</a>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 px-4">
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Beranda</a>
-                <a href="{{ route('studio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Studio</a>
-                <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
+            <a href="{{ route('galeri') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Galeri</a>
+            <a href="{{ route('agenda') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Agenda</a>
+            <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
+            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Layanan</a>
         </div>
     </nav>
 
@@ -35,9 +38,9 @@
         <div class="absolute top-1/4 -right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
         <div class="relative max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20">
-            <a href="{{ route('komunitas.show', $studio->community->slug) }}" class="inline-flex items-center gap-1 text-sm text-white/70 hover:text-white transition mb-4">
+            <a href="{{ route('komunitas.show', $community->slug) }}" class="inline-flex items-center gap-1 text-sm text-white/70 hover:text-white transition mb-4">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                {{ $studio->community->name }}
+                {{ $community->name }}
             </a>
             <div class="flex flex-col md:flex-row md:items-center gap-6">
                 <div class="w-20 h-20 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center shrink-0 border-2 border-white/20 overflow-hidden">
@@ -60,8 +63,8 @@
                     </div>
                 </div>
                 <div class="shrink-0 flex flex-wrap gap-2">
-                    @if ($studio->community->stream_url)
-                    <a href="{{ $studio->community->stream_url }}" target="_blank" class="inline-flex items-center gap-1.5 bg-green-500/20 hover:bg-green-500/30 text-white px-4 py-2 rounded-lg font-semibold text-xs transition backdrop-blur">
+                    @if ($studio->stream_url)
+                    <a href="{{ $studio->stream_url }}" target="_blank" class="inline-flex items-center gap-1.5 bg-green-500/20 hover:bg-green-500/30 text-white px-4 py-2 rounded-lg font-semibold text-xs transition backdrop-blur">
                         <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M4.5 6.75a.75.75 0 00-.75.75v9c0 .414.336.75.75.75h15a.75.75 0 00.75-.75v-9a.75.75 0 00-.75-.75h-15z"/></svg>
                         Live
                     </a>
@@ -82,7 +85,6 @@
             </div>
         </div>
     </section>
-{{-- Anggota Studio --}}<section class="max-w-6xl mx-auto px-4 py-12">    <h2 class="text-2xl font-bold text-sky-900 mb-6">Anggota Studio</h2>    @php $members = $studio->users()->get(); @endphp    @if ($members->count() > 0)    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">        @foreach ($members as $m)        <div class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3 shadow-sm">            <div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-sm font-bold text-sky-600 shrink-0">                {{ substr($m->name, 0, 2) }}            </div>            <div class="min-w-0">                <p class="font-semibold text-gray-900 text-sm truncate">{{ $m->name }}</p>                <p class="text-xs text-gray-400">{{ $m->role ?? "anggota" }}</p>            </div>        </div>        @endforeach    </div>    @else    <p class="text-gray-400 text-sm">Belum ada anggota.</p>    @endif</section>
 
     <section class="py-8 md:py-12">
         <div class="max-w-6xl mx-auto px-4">
@@ -93,25 +95,41 @@
                     <div id="content-narasi" class="tab-content">
                         <div class="flex items-center justify-between mb-6">
                             <h2 class="text-2xl font-bold text-sky-900">Narasi</h2>
-                            <a href="{{ url('/blog?studio=' . $studio->slug) }}" class="text-sm font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                            <button onclick="toggleForm('narasi')" class="text-sm font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                Tulis di Blog
-                            </a>
+                                Tulis Narasi
+                            </button>
+                        </div>
+
+                        <div id="form-narasi" class="hidden bg-white border border-sky-200 rounded-xl p-6 mb-6">
+                            <h3 class="text-sm font-bold text-sky-800 mb-4">Tulis Narasi Baru</h3>
+                            <div class="space-y-4">
+                                <input type="text" id="narasi-title" placeholder="Judul narasi..." class="w-full px-4 py-2.5 border border-sky-200 rounded-lg text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                                <textarea id="narasi-body" rows="6" placeholder="Tulis narasi di sini...&#10;&#10;Bisa pakai format Markdown." class="w-full px-4 py-2.5 border border-sky-200 rounded-lg text-sm focus:ring-2 focus:ring-sky-500 outline-none font-mono"></textarea>
+                                <input type="text" id="narasi-author" placeholder="Nama kamu" class="w-full px-4 py-2.5 border border-sky-200 rounded-lg text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                                <button onclick="submitNarasi(this)" class="bg-sky-600 hover:bg-sky-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition">Kirim Narasi</button>
+                                <span id="msg-narasi" class="text-sm text-green-600 hidden"></span>
+                            </div>
                         </div>
 
                         <div class="space-y-4">
+                        @php $studioPosts = \App\Models\Post::where('studio_id', $studio->id)->latest()->get(); @endphp
                         @forelse ($studioPosts as $post)
-                        <a href="{{ route('post', $post->slug) }}" class="block bg-white border border-sky-100 rounded-xl p-5 hover:shadow-md transition group">
-                            <h3 class="font-semibold text-gray-900 group-hover:text-sky-700">{{ $post->title }}</h3>
+                        <div class="bg-white border border-sky-100 rounded-xl p-5 hover:shadow-md transition">
+                            <h3 class="font-semibold text-gray-900">{{ $post->title }}</h3>
                             <p class="text-sm text-gray-500 mt-1">{{ Str::limit(strip_tags($post->body), 200) }}</p>
                             <div class="flex items-center gap-3 mt-2 text-xs text-gray-400">
                                 <span>{{ $post->author }}</span>
                                 <span>{{ ($post->published_at ?? $post->created_at)->format('d M Y') }}</span>
+                                @if (!$post->is_published)
+                                <span class="text-amber-500 font-semibold">Draft</span>
+                                @endif
                             </div>
-                        </a>
+                        </div>
                         @empty
                         <div class="bg-white border border-sky-100 rounded-xl p-8 text-center">
-                            <p class="text-sky-500">Belum ada narasi untuk studio ini.</p>
+                            <svg class="w-12 h-12 text-sky-300 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z"/></svg>
+                            <p class="text-sky-500">Belum ada narasi.</p>
                         </div>
                         @endforelse
                         </div>
@@ -268,10 +286,10 @@
                     {{-- Live Streaming --}}
                     <div id="content-live" class="tab-content hidden">
                         <h2 class="text-2xl font-bold text-sky-900 mb-6">Live Streaming</h2>
-                        @if ($studio->community->stream_url)
+                        @if ($studio->stream_url)
                         <div class="bg-white border border-sky-100 rounded-xl overflow-hidden">
                             <audio controls class="w-full p-4" preload="none">
-                                <source src="{{ $studio->community->stream_url }}" type="audio/mpeg">
+                                <source src="{{ $studio->stream_url }}" type="audio/mpeg">
                             </audio>
                             <div class="px-4 pb-4 text-center">
                                 <span class="inline-flex items-center gap-1.5 text-xs text-green-600 font-semibold">
@@ -321,7 +339,6 @@
             </div>
         </div>
     </section>
-{{-- Anggota Studio --}}<section class="max-w-6xl mx-auto px-4 py-12">    <h2 class="text-2xl font-bold text-sky-900 mb-6">Anggota Studio</h2>    @php $members = $studio->users()->get(); @endphp    @if ($members->count() > 0)    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">        @foreach ($members as $m)        <div class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3 shadow-sm">            <div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-sm font-bold text-sky-600 shrink-0">                {{ substr($m->name, 0, 2) }}            </div>            <div class="min-w-0">                <p class="font-semibold text-gray-900 text-sm truncate">{{ $m->name }}</p>                <p class="text-xs text-gray-400">{{ $m->role ?? "anggota" }}</p>            </div>        </div>        @endforeach    </div>    @else    <p class="text-gray-400 text-sm">Belum ada anggota.</p>    @endif</section>
 
     <footer class="bg-sky-800 text-sky-200 py-8">
         <div class="max-w-6xl mx-auto px-4 text-center text-sm">

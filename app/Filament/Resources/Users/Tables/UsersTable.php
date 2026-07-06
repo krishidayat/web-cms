@@ -5,8 +5,10 @@ namespace App\Filament\Resources\Users\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class UsersTable
@@ -28,6 +30,13 @@ class UsersTable
                         default => 'gray',
                     })
                     ->formatStateUsing(fn (string $state): string => strtoupper($state)),
+                IconColumn::make('is_radio_manager')
+                    ->label('Manager')
+                    ->boolean(),
+                TextColumn::make('manageableStations.name')
+                    ->label('Stasiun')
+                    ->badge()
+                    ->separator(','),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -40,6 +49,8 @@ class UsersTable
                         'dj' => 'DJ',
                         'admin' => 'Admin',
                     ]),
+                TernaryFilter::make('is_radio_manager')
+                    ->label('Radio Manager'),
             ])
             ->recordActions([
                 EditAction::make(),

@@ -14,11 +14,6 @@ class ScheduleForm
     {
         return $schema
             ->components([
-                Select::make('station_id')
-                    ->relationship('station', 'name')
-                    ->required(),
-                Select::make('d_j_id')
-                    ->relationship('dJ', 'name'),
                 TextInput::make('name')
                     ->required(),
                 Select::make('day_of_week')
@@ -36,14 +31,6 @@ class ScheduleForm
                     ->required(),
                 TimePicker::make('end_time')
                     ->required(),
-                Select::make('stream_type')
-                    ->options([
-                        'live' => 'Live',
-                        'playlist' => 'Playlist',
-                        'podcast' => 'Podcast',
-                    ])
-                    ->required()
-                    ->default('playlist'),
                 Toggle::make('is_active')
                     ->required(),
             ]);

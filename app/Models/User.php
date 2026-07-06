@@ -7,11 +7,12 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'phone', 'bio', 'avatar', 'studio_id', 'role'])]
+#[Fillable(['name', 'email', 'password', 'phone', 'bio', 'avatar', 'studio_id', 'role', 'is_radio_manager'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -23,6 +24,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_radio_manager' => 'boolean',
         ];
     }
 
@@ -39,5 +41,11 @@ class User extends Authenticatable
     public function ownedCommunities(): HasMany
     {
         return $this->hasMany(Community::class, 'created_by');
+    }
+
+    public function manageableStations(): BelongsToMany
+    {
+        return $this->belongsToMany(Station::class, 'station_user')
+            ->withTimestamps();
     }
 }

@@ -14,9 +14,6 @@ class PlaylistItemForm
     {
         return $schema
             ->components([
-                Select::make('station_id')
-                    ->relationship('station', 'name')
-                    ->required(),
                 TextInput::make('title')
                     ->required(),
                 TextInput::make('artist'),

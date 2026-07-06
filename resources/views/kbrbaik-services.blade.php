@@ -34,21 +34,23 @@
                 </svg>
             </button>
             <div class="hidden md:flex space-x-6 text-sm">
-                
                 <a href="{{ route('home') }}" class="hover:text-sky-200 transition">Beranda</a>
-                <a href="{{ route('studio') }}" class="hover:text-sky-200 transition">Studio</a>
+                <a href="{{ route('agenda') }}" class="hover:text-sky-200 transition">Agenda</a>
                 <a href="{{ route('komunitas') }}" class="hover:text-sky-200 transition">Komunitas</a>
+                <a href="{{ route('services') }}" class="hover:text-sky-200 transition">Layanan</a>
                 <a href="{{ route('pelatihan') }}" class="hover:text-sky-200 transition">Pelatihan</a>
-                <a href="{{ route('media') }}" class="hover:text-sky-200 transition">Media</a>
-                <a href="{{ route('kredensi') }}" class="hover:text-sky-200 transition flex items-center gap-1">@auth<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>@endauth @guest<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>@endguest</a>
+                <a href="{{ route('galeri') }}" class="hover:text-sky-200 transition">Galeri</a>
+                <a href="{{ route('radio') }}" class="hover:text-sky-200 transition">Radio</a>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 px-4">
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Beranda</a>
-                <a href="{{ route('studio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Studio</a>
-                <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
+            <a href="{{ route('agenda') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Agenda</a>
+            <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
+            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Layanan</a>
             <a href="{{ route('pelatihan') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Pelatihan</a>
-            <a href="{{ route('media') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Media</a>
+            <a href="{{ route('galeri') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Galeri</a>
+            <a href="{{ route('radio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Radio</a>
         </div>
     </nav>
 
@@ -66,7 +68,7 @@
                             <span class="text-[10px] font-mono px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white/80">#AktivitasKbrBaik</span>
                         </div>
                         <h1 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight leading-[1.1] text-white">
-                            Wiki Kabar Baik
+                            Aktivitas <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-sky-200">Kabar Baik</span>
                         </h1>
                         <p class="text-sm md:text-base text-white/80 leading-relaxed mt-3">Empat area pencapaian besar yang menaungi seluruh aktivitas KbrBaik.live</p>
                     </div>
@@ -122,7 +124,7 @@
 
                             <div id="chat-suggestions" class="px-4 pb-2 flex flex-wrap gap-2 border-t border-sky-100 pt-3">
                                 <span class="text-xs text-gray-400 mr-1 self-center">Coba tanya:</span>
-                                <button onclick="askChat('Apa itu Media AI?')" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1.5 rounded-full border border-sky-200 transition">Apa itu Media AI?</button>
+                                <button onclick="askChat('Apa itu Kabar Media AI?')" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1.5 rounded-full border border-sky-200 transition">Apa itu Kabar Media AI?</button>
                                 <button onclick="askChat('Apa itu Hermes Agent?')" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1.5 rounded-full border border-sky-200 transition">Apa itu Hermes Agent?</button>
                                 <button onclick="askChat('Bagaimana cara bergabung?')" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1.5 rounded-full border border-sky-200 transition">Bagaimana cara bergabung?</button>
                                 <button onclick="askChat('Program podcast')" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 px-3 py-1.5 rounded-full border border-sky-200 transition">Program podcast</button>
@@ -245,81 +247,45 @@
             if (!container) return;
             var loading = '<div class="text-center py-8"><div class="animate-spin w-8 h-8 border-4 border-sky-200 border-t-sky-600 rounded-full mx-auto"></div><p class="text-sm text-gray-400 mt-3">Memuat aktivitas...</p></div>';
             container.innerHTML = loading;
-            var faqData = [
-                {
-                    color: 'sky',
-                    icon: 'M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 0 2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128m0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42',
-                    badge: 'AKTIVITAS 01',
-                    title: 'Literasi Digital & AI',
-                    faqs: [
-                        { q: 'Apa itu literasi digital?', a: 'Kemampuan menggunakan teknologi digital secara bijak untuk menciptakan konten iman yang relevan, termasuk memanfaatkan AI generatif untuk renungan, artikel, dan caption media sosial.' },
-                        { q: 'Apakah harus punya latar belakang IT?', a: 'Tidak sama sekali. Literasi digital dirancang untuk siapa pun, dari berbagai latar belakang. Kami menyediakan pelatihan bertahap dari dasar hingga mahir.' },
-                    ]
-                },
-                {
-                    color: 'indigo',
-                    icon: 'M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.32 48.32 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z',
-                    badge: 'AKTIVITAS 02',
-                    title: 'Intergenerasi',
-                    faqs: [
-                        { q: 'Apa itu program intergenerasi?', a: 'Ruang kolaborasi antara senior dan pemuda dalam gereja. Senior berbagi hikmat dan pengalaman, sementara pemuda membawa energi dan kreativitas digital.' },
-                        { q: 'Bagaimana cara bergabung?', a: 'Cukup hubungi koordinator komunitas di gereja Anda atau daftar melalui halaman bergabung. Tidak ada batasan usia!' },
-                    ]
-                },
-                {
-                    color: 'amber',
-                    icon: 'M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z',
-                    badge: 'AKTIVITAS 03',
-                    title: 'Digital Ministri',
-                    faqs: [
-                        { q: 'Apa itu Digital Ministri?', a: 'Wadah kreatif pemuda untuk memproduksi konten kekristenan seperti podcast, video, dan radio streaming. Setiap produksi adalah bentuk pelayanan digital.' },
-                        { q: 'Apa saja yang bisa dipelajari?', a: 'Mulai dari teknik rekaman podcast, editing audio/video, manajemen siaran radio streaming, hingga distribusi konten ke platform seperti Spotify dan YouTube.' },
-                    ]
-                },
-                {
-                    color: 'purple',
-                    icon: 'M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z',
-                    badge: 'AKTIVITAS 04',
-                    title: 'Kolaborasi',
-                    faqs: [
-                        { q: 'Siapa saja yang bisa berkolaborasi?', a: 'Semua gereja, komunitas, dan mitra strategis yang memiliki visi yang sama — menghadirkan kabar baik melalui media digital.' },
-                        { q: 'Apa manfaat bergabung dalam jejaring ini?', a: 'Berbagi sumber daya, saling mendukung dalam pelatihan, produksi konten bersama, dan memperluas jangkauan pelayanan secara ekumenis.' },
-                    ]
-                }
-            ];
-            container.innerHTML = '';
-            faqData.forEach(function(faq, idx) {
-                var c = faq.color;
-                var card = '<div class="bg-white rounded-xl border border-' + c + '-200 overflow-hidden shadow-sm hover:shadow-md transition">'
-                    + '<div class="p-5 cursor-pointer faq-header" onclick="toggleFaq(' + idx + ')">'
-                    + '<div class="flex items-start gap-4">'
-                    + '<div class="w-14 h-14 rounded-lg bg-gradient-to-br from-' + c + '-100 to-' + c + '-50 flex items-center justify-center shrink-0 border border-' + c + '-100">'
-                    + '<svg class="w-7 h-7 text-' + c + '-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="' + faq.icon + '"/></svg>'
-                    + '</div>'
-                    + '<div class="flex-1">'
-                    + '<span class="text-[10px] font-mono font-bold uppercase tracking-widest text-' + c + '-500">' + escapeHtml(faq.badge) + '</span>'
-                    + '<h3 class="text-lg font-bold text-gray-900 mt-0.5">' + escapeHtml(faq.title) + '</h3>'
-                    + '</div>'
-                    + '<svg class="w-5 h-5 text-gray-400 mt-2 transition-transform faq-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>'
-                    + '</div>'
-                    + '</div>'
-                    + '<div class="faq-answer" id="faq-' + idx + '">'
-                    + '<div class="px-5 pb-5 space-y-3 border-t border-' + c + '-100 pt-4">';
-                faq.faqs.forEach(function(qa) {
-                    card += '<div class="bg-' + c + '-50 rounded-lg p-4">'
-                        + '<p class="font-semibold text-sm text-gray-900 flex items-start gap-2">'
-                        + '<svg class="w-4 h-4 text-' + c + '-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>'
-                        + escapeHtml(qa.q)
-                        + '</p>'
-                        + '<p class="text-sm text-gray-600 mt-2 pl-6">' + escapeHtml(qa.a) + '</p>'
-                        + '</div>';
+            fetch('/api/layanan/aktivitas')
+                .then(function(r) { return r.json(); })
+                .then(function(json) {
+                    container.innerHTML = '';
+                    json.data.forEach(function(faq, idx) {
+                        var c = faq.color;
+                        var card = '<div class="bg-white rounded-xl border border-' + c + '-200 overflow-hidden shadow-sm hover:shadow-md transition">'
+                            + '<div class="p-5 cursor-pointer faq-header" onclick="toggleFaq(' + idx + ')">'
+                            + '<div class="flex items-start gap-4">'
+                            + '<div class="w-14 h-14 rounded-lg bg-gradient-to-br from-' + c + '-100 to-' + c + '-50 flex items-center justify-center shrink-0 border border-' + c + '-100">'
+                            + '<svg class="w-7 h-7 text-' + c + '-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="' + faq.icon + '"/></svg>'
+                            + '</div>'
+                            + '<div class="flex-1">'
+                            + '<span class="text-[10px] font-mono font-bold uppercase tracking-widest text-' + c + '-500">' + escapeHtml(faq.badge) + '</span>'
+                            + '<h3 class="text-lg font-bold text-gray-900 mt-0.5">' + escapeHtml(faq.title) + '</h3>'
+                            + '</div>'
+                            + '<svg class="w-5 h-5 text-gray-400 mt-2 transition-transform faq-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>'
+                            + '</div>'
+                            + '</div>'
+                            + '<div class="faq-answer" id="faq-' + idx + '">'
+                            + '<div class="px-5 pb-5 space-y-3 border-t border-' + c + '-100 pt-4">';
+                        faq.faqs.forEach(function(qa) {
+                            card += '<div class="bg-' + c + '-50 rounded-lg p-4">'
+                                + '<p class="font-semibold text-sm text-gray-900 flex items-start gap-2">'
+                                + '<svg class="w-4 h-4 text-' + c + '-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>'
+                                + escapeHtml(qa.q)
+                                + '</p>'
+                                + '<p class="text-sm text-gray-600 mt-2 pl-6">' + escapeHtml(qa.a) + '</p>'
+                                + '</div>';
+                        });
+                        card += '</div></div></div>';
+                        container.innerHTML += card;
+                    });
+                })
+                .catch(function() {
+                    container.innerHTML = '<div class="text-center py-8"><p class="text-sm text-red-400">Gagal memuat data aktivitas. Coba refresh halaman.</p></div>';
                 });
-                card += '</div></div></div>';
-                container.innerHTML += card;
-            });
         }
         loadLayanan();
     </script>
-@include('partials.player')
 </body>
 </html>

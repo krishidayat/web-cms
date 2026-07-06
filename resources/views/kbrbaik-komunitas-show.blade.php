@@ -18,22 +18,17 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <div class="hidden md:flex space-x-6 text-sm">
-                
                 <a href="{{ route("home") }}" class="hover:text-sky-200 transition">Beranda</a>
->/a                <a href="{{ route('studio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Studio</a>
->/a                <a href="{{ route('studio') }}" class="hover:text-sky-200 transition">Studio</a>
                 <a href="{{ route('komunitas') }}" class="hover:text-sky-200 transition">Komunitas</a>
                 <a href="{{ route("pelatihan") }}" class="hover:text-sky-200 transition">Pelatihan</a>
-                <a href="{{ route("media") }}" class="hover:text-sky-200 transition">Media</a>
+                <a href="{{ route("radio") }}" class="hover:text-sky-200 transition">Radio</a>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 px-4">
             <a href="{{ route("home") }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Beranda</a>
->/a                <a href="{{ route('studio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Studio</a>
->/a                <a href="{{ route('studio') }}" class="hover:text-sky-200 transition">Studio</a>
                 <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
             <a href="{{ route("pelatihan") }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Pelatihan</a>
-            <a href="{{ route("media") }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Media</a>
+            <a href="{{ route("radio") }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Radio</a>
         </div>
     </nav>
 
@@ -43,14 +38,12 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 Kembali
             </a>
+            <div class="flex items-start gap-6">
+                @if ($community->cover_image)
+                <img src="{{ asset("storage/" . $community->cover_image) }}" alt="{{ $community->name }}" class="w-20 h-20 rounded-xl object-cover border-2 border-white/20">
+                @endif
                 <div class="flex-1">
-                    @if ($community->logo)
-                    <img src="{{ asset('storage/' . $community->logo) }}" alt="{{ $community->name }}" class="w-20 h-20 rounded-xl object-cover border-2 border-white/20">
-                    @elseif ($community->cover_image)
-                    <img src="{{ asset('storage/' . $community->cover_image) }}" alt="{{ $community->name }}" class="w-20 h-20 rounded-xl object-cover border-2 border-white/20">
-                    @endif
-                    <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-white/70">Komunitas Digital</span>
-                    <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-white/70">Komunitas Digital</span>
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-white/70">Komunitas Stasiun Lokal</span>
                     <div class="flex items-start justify-between">
                         <div>
                             <h1 class="text-3xl md:text-4xl font-bold mt-1">{{ $community->name }}</h1>
@@ -74,14 +67,16 @@
         </div>
     </section>
 
-    {{-- DESKRIPSI --}}
+    {{-- VISI & MISI --}}
     @if ($community->vision || $community->mission)
     <section class="py-12 bg-white border-b border-sky-100">
         <div class="max-w-6xl mx-auto px-4">
             <div class="grid md:grid-cols-2 gap-8">
                 @if ($community->vision)
                 <div>
-            <div class="md:col-span-2">                <h3 class="text-sm font-bold text-sky-800 uppercase tracking-widest mb-3">Deskripsi</h3>                <p class="text-gray-700">{{ $community->description ?? $community->vision ?? $community->mission ?? "Belum ada deskripsi." }}</p>            </div>
+                    <h3 class="text-sm font-bold text-sky-800 uppercase tracking-widest mb-3">Visi</h3>
+                    <p class="text-gray-700">{{ $community->vision }}</p>
+                </div>
                 @endif
                 @if ($community->mission)
                 <div>
@@ -177,7 +172,7 @@
                     <div class="flex flex-wrap gap-2 mt-3">
                         @if ($studio->youtube_url) <a href="{{ $studio->youtube_url }}" target="_blank" class="text-xs bg-red-50 text-red-600 px-2 py-1 rounded hover:bg-red-100">▶️ YouTube</a> @endif
                         @if ($studio->spotify_url) <a href="{{ $studio->spotify_url }}" target="_blank" class="text-xs bg-green-50 text-green-600 px-2 py-1 rounded hover:bg-green-100">🎵 Spotify</a> @endif
-                        @if ($community->stream_url) <a href="{{ $community->stream_url }}" target="_blank" class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded hover:bg-purple-100">🔴 Live</a> @endif
+                        @if ($studio->stream_url) <a href="{{ $studio->stream_url }}" target="_blank" class="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded hover:bg-purple-100">🔴 Live</a> @endif
                     </div>
                 </div>
                 @endforeach

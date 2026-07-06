@@ -24,21 +24,23 @@
                 </svg>
             </button>
             <div class="hidden md:flex space-x-6 text-sm">
-                
                 <a href="{{ route('home') }}" class="hover:text-sky-200 transition">Beranda</a>
-                <a href="{{ route('studio') }}" class="hover:text-sky-200 transition">Studio</a>
+                <a href="{{ route('agenda') }}" class="hover:text-sky-200 transition">Agenda</a>
                 <a href="{{ route('komunitas') }}" class="hover:text-sky-200 transition">Komunitas</a>
+                <a href="{{ route('services') }}" class="hover:text-sky-200 transition">Layanan</a>
                 <a href="{{ route('pelatihan') }}" class="hover:text-sky-200 transition">Pelatihan</a>
-                <a href="{{ route('media') }}" class="hover:text-sky-200 transition">Media</a>
-                <a href="{{ route('kredensi') }}" class="hover:text-sky-200 transition flex items-center gap-1">@auth<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>@endauth @guest<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>@endguest</a>
+                <a href="{{ route('galeri') }}" class="hover:text-sky-200 transition">Galeri</a>
+                <a href="{{ route('radio') }}" class="hover:text-sky-200 transition">Radio</a>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 px-4">
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Beranda</a>
-                <a href="{{ route('studio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Studio</a>
-                <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
+            <a href="{{ route('agenda') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Agenda</a>
+            <a href="{{ route('komunitas') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Komunitas</a>
+            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Layanan</a>
             <a href="{{ route('pelatihan') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Pelatihan</a>
-            <a href="{{ route('media') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Media</a>
+            <a href="{{ route('galeri') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Galeri</a>
+            <a href="{{ route('radio') }}" class="block px-3 py-2 rounded-lg hover:bg-sky-700 transition text-sm">Radio</a>
         </div>
     </nav>
 
@@ -180,6 +182,5 @@
             });
         }
     </script>
-@include('partials.player')
 </body>
 </html>

@@ -7,9 +7,12 @@
     <title>@yield('title', 'Studio') — {{ $station?->name ?? 'KBRBaik' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background:#242424;color:#efefef; }
         .sortable-ghost { opacity: 0.4; background: #e2e8f0 !important; }
         .sortable-chosen { background: #dbeafe !important; }
         .sortable-drag { opacity: 0.8; transform: rotate(2deg); }
@@ -20,21 +23,20 @@
         .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
         .station-switcher { scrollbar-width: thin; }
     </style>
+    @stack('styles')
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex">
+<body class="min-h-screen flex bg-[#242424] text-[#efefef]">
     {{-- Sidebar --}}
-    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-slate-900 text-white transform -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col">
-        <div class="h-16 flex items-center px-5 border-b border-slate-700">
-            <a href="{{ route('studio.dashboard') }}" class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center text-sm font-bold">S</span>
-                <span class="font-bold text-sm">Studio Manager</span>
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-64 bg-[#111] text-white transform -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col border-r border-[#2a2a2a]">
+        <div class="h-14 flex items-center px-4 border-b border-[#2a2a2a]">
+            <a href="{{ route('studio.dashboard') }}" class="flex items-center gap-2">
+                <span class="font-bold text-sm text-[#ff5d1a]">mic Studio</span>
             </a>
         </div>
 
-        {{-- Station Selector (Sidebar) --}}
         <div class="px-3 pt-3">
-            <label class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold px-3 mb-1 block">Stasiun Aktif</label>
-            <select id="station-sidebar-select" onchange="switchStation(this.value)" class="w-full bg-slate-800 text-white text-sm rounded-lg px-3 py-2 border border-slate-700 focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer">
+            <label class="text-[10px] uppercase tracking-wider text-[#666] font-semibold px-3 mb-1 block">Stasiun Aktif</label>
+            <select id="station-sidebar-select" onchange="switchStation(this.value)" class="w-full bg-[#1a1a1a] text-white text-sm rounded px-3 py-2 border border-[#333] outline-none cursor-pointer">
                 @php $allStations = \App\Models\Station::where('is_active', true)->orderBy('name')->get(); @endphp
                 @foreach ($allStations as $s)
                 <option value="{{ $s->id }}" {{ $s->id === $station->id ? 'selected' : '' }}>{{ $s->name }}</option>
@@ -43,35 +45,35 @@
         </div>
 
         <nav class="flex-1 overflow-y-auto scrollbar-thin py-3 px-2 space-y-0.5 mt-2">
-            <a href="{{ route('studio.dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs('studio.dashboard') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fas fa-chart-simple w-4.5 text-center text-xs"></i> Dashboard
+            <a href="{{ route('studio.dashboard') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm transition {{ request()->routeIs('studio.dashboard') ? 'bg-[#1a1a1a] text-white border-l-2 border-[#ff5d1a]' : 'text-[#aaa] hover:bg-[#1a1a1a] hover:text-[#efefef] border-l-2 border-transparent' }}">
+                <i class="fas fa-chart-simple w-4 text-center text-xs"></i> Dashboard
             </a>
-            <a href="{{ route('studio.rundown') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs('studio.rundown') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fas fa-timeline w-4.5 text-center text-xs"></i> Rundown
+            <a href="{{ route('studio.rundown') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm transition {{ request()->routeIs('studio.rundown') ? 'bg-[#1a1a1a] text-white border-l-2 border-[#ff5d1a]' : 'text-[#aaa] hover:bg-[#1a1a1a] hover:text-[#efefef] border-l-2 border-transparent' }}">
+                <i class="fas fa-timeline w-4 text-center text-xs"></i> Rundown
             </a>
-            <a href="{{ route('studio.tracks') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs('studio.tracks*') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fas fa-music w-4.5 text-center text-xs"></i> Bank Lagu
+            <a href="{{ route('studio.tracks') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm transition {{ request()->routeIs('studio.tracks*') ? 'bg-[#1a1a1a] text-white border-l-2 border-[#ff5d1a]' : 'text-[#aaa] hover:bg-[#1a1a1a] hover:text-[#efefef] border-l-2 border-transparent' }}">
+                <i class="fas fa-music w-4 text-center text-xs"></i> Bank Lagu
             </a>
-            <a href="{{ route('studio.playlists') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs('studio.playlist*') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fas fa-list w-4.5 text-center text-xs"></i> Playlist
+            <a href="{{ route('studio.playlists') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm transition {{ request()->routeIs('studio.playlist*') ? 'bg-[#1a1a1a] text-white border-l-2 border-[#ff5d1a]' : 'text-[#aaa] hover:bg-[#1a1a1a] hover:text-[#efefef] border-l-2 border-transparent' }}">
+                <i class="fas fa-list w-4 text-center text-xs"></i> Playlist
             </a>
-            <a href="{{ route('studio.schedules') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs('studio.schedule*') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fas fa-calendar-days w-4.5 text-center text-xs"></i> Jadwal Siaran
+            <a href="{{ route('studio.schedules') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm transition {{ request()->routeIs('studio.schedule*') ? 'bg-[#1a1a1a] text-white border-l-2 border-[#ff5d1a]' : 'text-[#aaa] hover:bg-[#1a1a1a] hover:text-[#efefef] border-l-2 border-transparent' }}">
+                <i class="fas fa-calendar-days w-4 text-center text-xs"></i> Jadwal Siaran
             </a>
-            <a href="{{ route('studio.relay') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs('studio.relay*') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fas fa-tower-broadcast w-4.5 text-center text-xs"></i> Relay Jaringan
+            <a href="{{ route('studio.relay') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm transition {{ request()->routeIs('studio.relay*') ? 'bg-[#1a1a1a] text-white border-l-2 border-[#ff5d1a]' : 'text-[#aaa] hover:bg-[#1a1a1a] hover:text-[#efefef] border-l-2 border-transparent' }}">
+                <i class="fas fa-tower-broadcast w-4 text-center text-xs"></i> Relay Jaringan
             </a>
-            <hr class="border-slate-700 my-3">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 hover:bg-slate-800 hover:text-slate-300 transition">
-                <i class="fas fa-arrow-left w-4.5 text-center text-xs"></i> Kembali ke Website
+            <hr class="border-[#2a2a2a] my-3">
+            <a href="{{ route('home') }}" class="flex items-center gap-3 px-3 py-2 rounded text-sm text-[#666] hover:bg-[#1a1a1a] hover:text-[#aaa] transition">
+                <i class="fas fa-arrow-left w-4 text-center text-xs"></i> Kembali ke Website
             </a>
         </nav>
-        <div class="p-3 border-t border-slate-700">
+        <div class="p-3 border-t border-[#2a2a2a]">
             <div class="flex items-center gap-3 px-3 py-2">
-                <div class="w-8 h-8 rounded-full bg-slate-600 flex items-center justify-center text-xs font-bold">{{ substr(auth()->user()?->name ?? 'U', 0, 1) }}</div>
+                <div class="w-8 h-8 rounded-full bg-[#333] flex items-center justify-center text-xs font-bold">{{ substr(auth()->user()?->name ?? 'U', 0, 1) }}</div>
                 <div class="text-xs">
-                    <p class="font-medium text-slate-200">{{ auth()->user()?->name ?? 'User' }}</p>
-                    <p class="text-slate-500">{{ $station?->name }}</p>
+                    <p class="font-medium text-[#ccc]">{{ auth()->user()?->name ?? 'User' }}</p>
+                    <p class="text-[#666]">{{ $station?->name }}</p>
                 </div>
             </div>
         </div>
@@ -82,73 +84,75 @@
 
     {{-- Main --}}
     <div class="flex-1 flex flex-col min-h-screen">
-        {{-- Topbar --}}
-        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-6">
+        {{-- Master Header --}}
+        @include('studio.partials.master-header')
+
+        {{-- Toolbar --}}
+        <div class="bg-[#3d3d3d] border-b border-[#555] flex items-center justify-between px-4 py-2 flex-shrink-0">
             <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+                <button onclick="toggleSidebar()" class="md:hidden p-1.5 rounded hover:bg-[#555] text-[#aaa]">
                     <i class="fas fa-bars text-lg"></i>
                 </button>
-                <h1 class="text-lg font-bold text-slate-900">@yield('title', 'Dashboard')</h1>
+                <h1 class="text-sm font-bold text-white">@yield('title', 'Dashboard')</h1>
             </div>
-            <div class="flex items-center gap-4">
-                {{-- Station selector (topbar) --}}
-                <select id="station-topbar-select" onchange="switchStation(this.value)" class="text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer min-w-[150px]">
+            <div class="flex items-center gap-3">
+                <select id="station-topbar-select" onchange="switchStation(this.value)" class="text-xs bg-[#1a1a1a] border border-[#444] text-white rounded px-2 py-1.5 outline-none cursor-pointer min-w-[130px]">
                     @foreach ($allStations ?? \App\Models\Station::where('is_active', true)->orderBy('name')->get() as $s)
                     <option value="{{ $s->id }}" {{ $s->id === $station->id ? 'selected' : '' }}>{{ $s->name }}</option>
                     @endforeach
                 </select>
-                <button onclick="playStationStream()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-xs font-medium transition flex items-center gap-1.5" title="Putar sekarang">
+                <button onclick="playStationStream()" class="px-2.5 py-1.5 bg-[#ff5d1a] hover:bg-[#e04e0a] text-white rounded text-xs font-medium transition flex items-center gap-1.5" title="Putar sekarang">
                     <i class="fas fa-play text-xs"></i> Play
                 </button>
                 <span class="flex items-center gap-1.5 text-xs">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
-                    <span class="text-slate-500" id="station-name-display">{{ $station?->name }}</span>
+                    <span class="text-[#aaa] text-xs" id="station-name-display">{{ $station?->name }}</span>
                 </span>
                 @auth
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf
-                    <button class="text-xs text-slate-400 hover:text-red-500 transition"><i class="fas fa-right-from-bracket"></i></button>
+                    <button class="text-xs text-[#666] hover:text-[#d40000] transition"><i class="fas fa-right-from-bracket"></i></button>
                 </form>
                 @endauth
             </div>
-        </header>
+        </div>
 
         {{-- Content --}}
-        <main class="flex-1 p-4 md:p-6 overflow-y-auto">
+        <main class="flex-1 p-4 md:p-6 overflow-y-auto bg-[#242424]">
             @if (session('success'))
-            <div class="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-lg text-sm flex items-center gap-2">
-                <i class="fas fa-check-circle text-emerald-500"></i> {{ session('success') }}
+            <div class="mb-4 bg-[#2a2a2a] border border-[#444] text-[#4ade80] px-4 py-3 rounded text-sm flex items-center gap-2">
+                <i class="fas fa-check-circle text-[#4ade80]"></i> {{ session('success') }}
             </div>
             @endif
             @if (session('error'))
-            <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center gap-2">
-                <i class="fas fa-exclamation-circle text-red-500"></i> {{ session('error') }}
+            <div class="mb-4 bg-[#2a2a2a] border border-[#444] text-[#f87171] px-4 py-3 rounded text-sm flex items-center gap-2">
+                <i class="fas fa-exclamation-circle text-[#f87171]"></i> {{ session('error') }}
             </div>
             @endif
             @yield('content')
         </main>
 
         {{-- Sticky Player --}}
-        <div id="sticky-player" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-900 text-white border-t border-slate-700 px-4 py-3 shadow-2xl">
+        <div id="sticky-player" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-[#3d3d3d] text-white border-t border-[#555] px-4 py-3 shadow-2xl">
             <div class="flex items-center gap-3 max-w-7xl mx-auto">
-                <button id="sp-play-btn" onclick="spToggle()" class="w-9 h-9 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center transition shrink-0">
+                <button id="sp-play-btn" onclick="spToggle()" class="w-9 h-9 rounded-full bg-[#555] hover:bg-[#666] flex items-center justify-center transition shrink-0">
                     <i id="sp-icon" class="fas fa-play text-xs"></i>
                 </button>
                 <div class="flex-1 min-w-0">
                     <p id="sp-title" class="text-sm font-medium truncate">-</p>
-                    <p id="sp-artist" class="text-xs text-slate-400 truncate">-</p>
+                    <p id="sp-artist" class="text-xs text-[#aaa] truncate">-</p>
                 </div>
                 <div class="hidden sm:flex items-center gap-2 flex-1 max-w-xs">
-                    <span id="sp-current" class="text-xs text-slate-400 w-8 text-right">0:00</span>
-                    <div class="flex-1 h-1.5 bg-slate-700 rounded-full overflow-hidden cursor-pointer" onclick="spSeek(event)">
-                        <div id="sp-progress" class="h-full bg-blue-500 rounded-full transition-all" style="width: 0%"></div>
+                    <span id="sp-current" class="text-xs text-[#aaa] w-8 text-right">0:00</span>
+                    <div class="flex-1 h-1.5 bg-[#1a1a1a] rounded-full overflow-hidden cursor-pointer" onclick="spSeek(event)">
+                        <div id="sp-progress" class="h-full bg-[#ff5d1a] rounded-full transition-all" style="width: 0%"></div>
                     </div>
-                    <span id="sp-duration" class="text-xs text-slate-400 w-8">0:00</span>
+                    <span id="sp-duration" class="text-xs text-[#aaa] w-8">0:00</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="spPrev()" class="text-slate-400 hover:text-white transition text-xs hidden md:block"><i class="fas fa-backward-step"></i></button>
-                    <button onclick="spNext()" class="text-slate-400 hover:text-white transition text-xs hidden md:block"><i class="fas fa-forward-step"></i></button>
-                    <button onclick="spClose()" class="text-slate-500 hover:text-white transition ml-2"><i class="fas fa-xmark"></i></button>
+                    <button onclick="spPrev()" class="text-[#666] hover:text-white transition text-xs hidden md:block"><i class="fas fa-backward-step"></i></button>
+                    <button onclick="spNext()" class="text-[#666] hover:text-white transition text-xs hidden md:block"><i class="fas fa-forward-step"></i></button>
+                    <button onclick="spClose()" class="text-[#666] hover:text-white transition ml-2"><i class="fas fa-xmark"></i></button>
                 </div>
             </div>
         </div>
@@ -178,8 +182,8 @@
     function toast(msg, type) {
         type = type || 'success';
         var el = document.createElement('div');
-        el.className = 'fixed top-4 right-4 z-50 px-4 py-3 rounded-lg shadow-lg text-sm font-medium transition-all duration-300 translate-y-[-100px] opacity-0 ' +
-            (type === 'success' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white');
+        el.className = 'fixed top-4 right-4 z-50 px-4 py-3 rounded shadow-lg text-sm font-medium transition-all duration-300 translate-y-[-100px] opacity-0 ' +
+            (type === 'success' ? 'bg-[#ff5d1a] text-white' : 'bg-[#d40000] text-white');
         el.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + ' mr-2"></i>' + msg;
         document.body.appendChild(el);
         setTimeout(function() { el.classList.remove('translate-y-[-100px]', 'opacity-0'); el.classList.add('translate-y-0', 'opacity-100'); }, 10);

@@ -2,8 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\EditScheduledShow;
 use App\Filament\Pages\ImportInstagram;
 use App\Filament\Pages\ManageRelay;
+use App\Filament\Pages\ScheduleCalendar;
 use App\Models\Station;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -57,6 +59,8 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
                 ImportInstagram::class,
                 ManageRelay::class,
+                ScheduleCalendar::class,
+                EditScheduledShow::class,
             ])
             ->widgets([
                 AccountWidget::class,
